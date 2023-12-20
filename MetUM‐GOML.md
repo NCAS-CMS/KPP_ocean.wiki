@@ -1,20 +1,20 @@
 # MetUM-GOML
 
-This page describes MetUM-GOML coupled model, which comprises the MetUM Global Atmosphere (GA) and Global Land (GL) coupled to the MC-KPP ocean mixed-layer model.  Currently, MetUM-GOML works with GA scientific configurations GA1, GA2 and GA3.  We recommend that you use MetUM-GOML with GA3, unless you have a very good reason otherwise.  MetUM GA3, GL3 and MC-KPP version 1 define the MetUM-GOML1 coupled configuration.
-
+This page describes MetUM-GOML coupled model, which comprises the MetUM Global Atmosphere (GA) and Global Land (GL) coupled to the MC-KPP ocean mixed-layer model.  
 
 | *MetUM-GOML version* | *GA configuration* | *GL configuration* | *MC-KPP version* | *Status* |
 | ------------------- | ----------------- | ----------------- | --------------- | -------- |
-| MetUM-GOML1 | [3.0](http://collab.metoffice.gov.uk/trac/GA/wiki/GADocumentation/GA3.0) | [3.0](http://collab.metoffice.gov.uk/trac/GA/wiki/GADocumentation/GA3.0) | 1.0 | Released |
-| MetUM-GOML2 | [6.0](http://collab.metoffice.gov.uk/trac/GA/wiki/GADocumentation/GA6.0) | [6.0](http://collab.metoffice.gov.uk/trac/GA/wiki/GADocumentation/GA6.0) | 1.1 | Released |
+| MetUM-GOML1 | [3.0](http://code.metoffice.gov.uk/trac/GA/wiki/GADocumentation/GA3.0) | [3.0](http://code.metoffice.gov.uk/trac/GA/wiki/GADocumentation/GA3.0) | 1.0 | Released |
+| MetUM-GOML2 | [6.0](http://code.metoffice.gov.uk/trac/GA/wiki/GADocumentation/GA6.0) | [6.0](http://code.metoffice.gov.uk/trac/GA/wiki/GADocumentation/GA6.0) | 1.1 | Released |
+| MetUM-GOML3 | [7.0](http://code.metoffice.gov.uk/trac/GA/wiki/GADocumentation/GA7.0) | [7.0](http://code.metoffice.gov.uk/trac/GA/wiki/GADocumentation/GA7.0) | ? | Release |
 
 ## Documentation
 
-[wiki:MetUM-GOML/Documentation Documentation for MetUM-GOML] is available, including a guide to setting up and running simple simulations on the ARCHER supercomputer.  The MetUM-GOML documentation also links to various MC-KPP documentation pages, to provide a guide to namelist options, ancillary files and output diagnostics from the MC-KPP ocean model.  Please read through this documentation carefully before using MetUM-GOML.
+[[Documentation for MetUM-GOML|MetUM‐GOML-documentation]] is available, including a guide to setting up and running simple simulations on the ARCHER supercomputer.  The MetUM-GOML documentation also links to various MC-KPP documentation pages, to provide a guide to namelist options, ancillary files and output diagnostics from the MC-KPP ocean model.  Please read through this documentation carefully before using MetUM-GOML.
 
 ## Simulations and data
 
-We have put together a list of [wiki:MetUM-GOML/SimulationList MetUM-GOML simulations] performed so far, from which data are available for analysis.  If you are interested in analysing any of these simulations, please contact XXX.  The [wiki:MetUM-GOML/SimulationList simulation list] is also useful for those running new simulations, as you may be able to copy and modify one of the existing simulations to suit your purposes, which will save you a considerable amount of time!
+We have put together a list of [[MetUM-GOML simulations|MetUM-GOML-UMUI-simulations]] performed so far, from which data are available for analysis.  If you are interested in analysing any of these simulations, please contact XXX.  The simulation list is also useful for those running new simulations, as you may be able to copy and modify one of the existing simulations to suit your purposes, which will save you a considerable amount of time!
 
 ## Authorship, citation and acknowledgement policy
 
