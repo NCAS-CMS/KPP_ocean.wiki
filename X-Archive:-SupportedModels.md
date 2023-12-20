@@ -8,7 +8,7 @@ Some further information is available on [Nick Klingaman's webpage](http://www.m
 
 The following configurations are supported on the [ARCHER supercomputer](http://www.archer.ac.uk).  For each UM version, we list a "recommended" Global Atmosphere scientific configuration that is known to work well with MC-KPP at this UM version.  It is sometimes possible to run earlier GA scientific configurations at that UM version.
 
-For some GA versions, we have control simulations and temperature and salinity corrections (transport terms) that you can use, if you wish.  Please contact [mailto:n.p.klingaman@reading.ac.uk | Nick Klingaman] for information about these.
+For some GA versions, we have control simulations and temperature and salinity corrections (transport terms) that you can use, if you wish.  Please contact XXX for information about these.
 
 Please note that MC-KPP *will not work* with MetUM versions other than those listed below.
 
