@@ -6,7 +6,7 @@ Note that [[separate documentation|MetUM-GOML:-Documentation]] exists for the [[
 
 Currently, the documentation consists of a list of Wiki pages that describe various aspects of the model:
 
- * [[Namelist options|Documentation:-Namelist-options]] - A complete list of options for the MC-KPP namelist (`3D_ocn.nml`), with descriptions and possible values
- * [[Diagnostic list|Documentation:-Diagnostic-list]] - A complete list of available output diagnostics, including the order in which users must specify them in the namelist.
- * [[Ancillary files|Documentation:-Ancillary-files]] - A complete list of netCDF ancillary files that can be used as initial and boundary conditions in the model
+ * [[Namelist-options]] - A complete list of options for the MC-KPP namelist (`3D_ocn.nml`), with descriptions and possible values
+ * [[Diagnostic-list]] - A complete list of available output diagnostics, including the order in which users must specify them in the namelist.
+ * [[Ancillary-files]] - A complete list of netCDF ancillary files that can be used as initial and boundary conditions in the model
  * [[CompileFromSvn]] - Instructions on how to compile the model from source, including how to change the horizontal and vertical domain
