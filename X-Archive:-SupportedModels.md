@@ -2,7 +2,7 @@
 
 This page provides details about the coupled-model configurations for which we currently support the Multi-Column configuration of KPP (MC-KPP).  It also contains information on our plans for supporting additional models, and our plans to export the framework to other institutions.
 
-Some further information is available on [Nick Klingaman's webpage](http://www.met.rdg.ac.uk/~ss901165/research/hadkpp.html)
+Some further information is available on XXX
 
 ## Supported configurations of the Met Office Unified Model (MetUM)
 
