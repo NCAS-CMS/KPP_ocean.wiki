@@ -55,6 +55,7 @@ Use these links to quickly jump to a particular ancillary file:
 | `longitude` | Longitude | Yes | Yes | >= `NX` in `parameter.inc` | `longitude` | <sup>o</sup> | Positive east |
 | `latitude` | Latitude | Yes | Yes | >= `NY` in `parameter.inc` | `latitude` | <sup>o</sup> | Positive north |
 | `alpha` | Weight for MC-KPP SSTs | No | Yes | N/A | `longitude`,`latitude` | None | Range: 0 to 1 |
+
 *Notes:* The coupling weight is used to combine MC-KPP and reference SSTs, when MC-KPP is coupled to an atmospheric model.  `alpha` must be between 0 and 1; it is the weight given to the MC-KPP SSTs. (1-alpha) is then the weight given to the reference SSTs.  `alpha` affects only the SST returned to the atmospheric model, not the MC-KPP SST, so it cannot be used to constrain the MC-KPP SST.  If the coupling weight is not specified in a coupled simulation, a weight of 1.0 is assumed everywhere.
 
 ## Land fraction and bathymetry  <a id="LandSea"></a>
