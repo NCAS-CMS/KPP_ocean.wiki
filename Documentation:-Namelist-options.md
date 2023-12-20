@@ -19,8 +19,8 @@ Use these links to jump quickly to a particular namelist group:
 
 ## `NAME_TIMES`  <a id="NAME_TIMES"></a>
 
-| *Namelist Option* | *Type* | *Default value * | *Description* |
-| ---------------- | ------ | -------------- | ------------- |
+| Namelist Option | Type | Default value  | Description |
+| ---------------- | :----- | :------------- | :------------ |
 | `dtsec` | Real | Undefined | Time (in seconds) between updates to the surface forcing data.  In coupled mode, this is the coupling frequency.  In forced mode, this is the frequency at which the surface forcing is updated from the netCDF file. |
 | `startt` | Real | Undefined | Time (in days) at which the integration begins.  Normally, zero refers to 1 January of the first year of the simulation.  The convention must agree with the time convention in the ancillary files. |
 | `finalt` | Real | Undefined | Time (in days) at which the integration ends.  Normally, zero refers to 1 January of the first year of the simulation.  The convention must agree with the time convention in the ancillary files. |
@@ -28,8 +28,8 @@ Use these links to jump quickly to a particular namelist group:
 
 ## `NAME_COUPLE`  <a id="NAME_COUPLE"></a>
 
-| *Namelist Option* | *Type* | *Default value * | *Description* |
-| ---------------- | ------ | -------------- | ------------- |
+| Namelist Option | Type | Default value  | Description |
+| :--------------- | :----- | :------------- | :------------ |
 | `L_COUPLE` | Logical | None | Run the model in coupled mode.  If compiled in coupled mode, default is TRUE; otherwise, default is FALSE. |
 | `ifirst` | Integer | Undefined | The position (in gridpoints, _not_ degrees) of the first coupled longitude point on the grid of the atmospheric model to which MC-KPP is coupled. |
 | `ilast` | Integer | Undefined | The position (in gridpoints, _not_ degrees) of the last coupled longitude point on the grid of the atmospheric model. |
@@ -62,12 +62,12 @@ Use these links to jump quickly to a particular namelist group:
 
 ## `NAME_ADVEC`  <a id="NAME_ADVEC"></a>
 
-| *Namelist Option* | *Type* | *Default value * | *Description* |
-| ---------------- | ------ | -------------- | ------------- |
+| Namelist Option | Type | Default value  | Description |
+| :--------------- | :----- | :------------- | :------------ |
 | `L_ADVECT` | Logical | False | Use a netCDF file to specify horizontal advection terms |
 | `advect_file` | String | Undefined | Local path to the netCDF file containing horizontal advection terms |
 | `L_RELAX_SST` | Logical | False | Linearly relax MC-KPP SSTs towards a reference SST, specified by `sstin_file` in `NAME_COUPLE`.  The relaxation corrects the entire model-diagnosed mixed-layer depth by the bias in the SST. |
-| `relax_sst_in` | Integer(NY) | 0 | Timescale (in days) for the linear relaxation of the MC-KPP SST towards a reference SST.  You must specify one value per latitude band in MC-KPP.  Use Fortran namelist syntax (e.g., 5*20,10*30 would give the first five bands a 20 day timescale and the next 10 a 30-day timescale).  Specify 0 for no relaxation in that latitude band. |
+| `relax_sst_in` | Integer(NY) | 0 | Timescale (in days) for the linear relaxation of the MC-KPP SST towards a reference SST.  You must specify one value per latitude band in MC-KPP.  Use Fortran namelist syntax (e.g., `5*20,10*30` would give the first five bands a 20 day timescale and the next 10 a 30-day timescale).  Specify 0 for no relaxation in that latitude band. |
 | `L_RELAX_CALCONLY` | Logical | False | Calculate the SST relaxation terms, but do not apply them.  Warning: This will allow the model to drift; the output values will not be same as if `L_RELAX_SST` and `L_RELAX_SST` is specified and interactive relaxation is applied. |
 | `L_RELAX_OCNT` | Logical | False | Linearly relax the full MC-KPP temperature profile towards a reference profile, specified by `ocnt_file` in `NAME_FORCING` |
 | `relax_ocnt_in` | Integer(NY) | 0 | Timescale (in days) for the linear relaxation of the MC-KPP temperature profile towards a reference profile.  You must specify one value per latitude band in MC-KPP. |
@@ -76,8 +76,8 @@ Use these links to jump quickly to a particular namelist group:
 
 ## `NAME_FORCING`  <a id="NAME_FORCING"></a>
 
-| *Namelist Option* | *Type* | *Default value * | *Description* |
-| ---------------- | ------ | -------------- | ------------- |
+| Namelist Option | Type | Default value  | Description |
+| :--------------- | :----- | :------------- | :------------ |
 | `L_FLUXDATA` | Logical | False | Use a netCDF file for surface forcing data.  You must set this to TRUE if you are performing a forced-ocean simulation. |
 | `forcing_file` | String | Undefined | Local path to the netCDF file containing surface forcing data.  Forcing data will be updated every `dtsec` seconds during the simulation. |
 | `ocnt_file` | String | Undefined | Local path to the netCDF file containing reference temperature profiles for computing 4D (x,y,z,t) temperature corrections.  For use with `L_RELAX_OCNT` in `NAME_ADVEC`. |
@@ -116,14 +116,14 @@ Use these links to jump quickly to a particular namelist group:
 | `isotherm_bottom` | Integer | Undefined | The number of the bottom point to use for the isothermal-layer detection routine.  The top point is always the first vertical point. |
 | `isotherm_threshold` | Real | Undefined | The threshold difference (in degrees Celsius) between the top and bottom point to use for the isothermal-detection routine. |
 | `L_FCORR_NSOL` | Logical | False | Relax the model SST toward the target SST climatology (specified by `sstin_file`  in `NAME_COUPLE`) by adjusting the non-solar heat flux into the ocean, using a relaxation coefficient specified either as a global constant through a namelist option (`fcorr_nsol_coeff` below) or as a spatially varying field using a netCDF file (`fcorr_nsol_file`).  Implemented for DCPP simulations. |
-| `fcorr_nsol_coeff` | Real | 0.0 | Relaxation coefficient for non-solar heat flux correction above, in units of W m^-2^ K^-1^. |
+| `fcorr_nsol_coeff` | Real | 0.0 | Relaxation coefficient for non-solar heat flux correction above, in units of W m<sup>-2</sup> K<sup>-1</sup>. |
 | `L_FCORR_NSOL_FILE` | Logical | False | Switch to specify the non-solar heat flux correction coefficient using a netCDF file. |
 | `fcorr_nsol_file` | String | Undefined | Location of the netCDF file containing a spatially varying relaxation coefficient for the non-solar heat flux correction. |
 
 ## `NAME_OUTPUT`  <a id="NAME_OUTPUT"></a>
 
-| *Namelist Option* | *Type* | *Default value * | *Description* |
-| ---------------- | ------ | -------------- | ------------- |
+| Namelist Option | Type | Default value  | Description |
+| :--------------- | :----- | :------------- | :------------ |
 | `L_OUTPUT_INST` | Logical | True | Output instantaneous diagnostics to netCDF files called KPPocean_[time].nc, where [time] is the day of the last output time in the file. |
 | `ndt_varout_inst` | Integer(N_VAROUTS) | 0 | Frequency (in timesteps) at which to output instantaneous four-dimensional (x,y,z,t) diagnostics.  You must specify one value for each diagnostic; specify 0 for any diagnostics you do not wish to output.  See the DiagnosticList for the list of diagnostics. |
 | `ndt_singout_inst` | Integer(N_SINGOUTS) | 0 | Frequency (in timesteps) at which to output instantaneous three-dimensional (x,y,t) diagnostics.  You must specify one value for each diagnostic; specify 0 for any diagnostics you do not wish to output.  See the DiagnosticList for the list of diagnostics. |
@@ -133,7 +133,7 @@ Use these links to jump quickly to a particular namelist group:
 | `L_OUTPUT_RANGE` | Logical | False | Output minima and maxima of diagnostics over a specified window to netCDF files called KPPocean_[time]_min.nc and KPPocean_[time]_max.nc, respectively.  You must specify one value for each diagnostic; specify 0 for any diagnostics you do not wish to output.  See the DiagnosticList for the list of diagnostics. |
 | `ndt_varout_range` | Integer(N_VAROUTS) | 0 | As `ndt_varout_inst`, but for minima and maxima.  The windows for minima and maxima are identical. |
 | `ndt_singout_range` | Integer(N_SINGOUTS) | 0 | As `ndt_singout_inst`, but for minima and maxima.  The windows for minima and maxima are identical. |
-| `zprofs` | Integer(NZP1,N_ZPROFS_MAX) | 0 | Up to 5 lists of MC-KPP vertical levels on which output is desired.  This allows the user to specify a reduced set of vertical levels for diagnostic output.  Each list must be NZP1 (number of vertical points in the model) long.  The items in the list must be integer numbers of the levels desired.  After the last level desired, specify zeros for the remainder of the list.  This can be shortened with Fortran notation (e.g., 60*0 is 60 zeroes). |
+| `zprofs` | Integer(NZP1,N_ZPROFS_MAX) | 0 | Up to 5 lists of MC-KPP vertical levels on which output is desired.  This allows the user to specify a reduced set of vertical levels for diagnostic output.  Each list must be NZP1 (number of vertical points in the model) long.  The items in the list must be integer numbers of the levels desired.  After the last level desired, specify zeros for the remainder of the list.  This can be shortened with Fortran notation (e.g., `60*0` is 60 zeroes). |
 | `zprofs_varout_inst` | Integer(N_VAROUTS) | 1 | The number of the vertical profile (`zprofs`) used to define the output vertical grid for each instantaneous diagnostic, as defined using the lists above.  You must specify one value for each diagnostic; any diagnostics that are not being output (for which `ndt_varout_inst` is 0) are ignored, but must still be included in the list.  A value of 0 specifies all vertical levels. |
 | `zprofs_varout_mean` | Integer(N_VAROUTS) | 1 | As `zprofs_varout_inst`, but for each time-mean diagnostic. |
 | `zprofs_varout_range` | Integer(N_VAROUTS) | 1 | As `zprofs_varout_range`, but for the minima and maxima of each diagnostic. |
@@ -144,8 +144,8 @@ Use these links to jump quickly to a particular namelist group:
 
 ## `NAME_DOMAIN`  <a id="NAME_DOMAIN"></a>
 
-| *Namelist Option* | *Type* | *Default value * | *Description* |
-| ---------------- | ------ | -------------- | ------------- |
+| Namelist Option | Type | Default value  | Description |
+| :--------------- | :----- | :------------- | :------------ |
 | `dmax` | Real | 0.0 m | Depth of the ocean column (positive only) |
 | `L_STRETCHGRID` | Logical | False | Use a stretched vertical grid, defined by `dscale` |
 | `dscale` | Real | 0.0 | Exponent for the vertical stretched grid, higher values are more stacked towards the surface (positive only) |
@@ -161,8 +161,8 @@ Use these links to jump quickly to a particular namelist group:
 
 ## `NAME_START`  <a id="NAME_START"></a>
 
-| *Namelist Option* | *Type* | *Default value * | *Description* |
-| ---------------- | ------ | -------------- | ------------- |
+| Namelist Option | Type | Default value  | Description |
+| :--------------- | :----- | :------------- | :------------ |
 | `L_INITDATA` | Logical | True | Read initial conditions from netCDF file.  Must be TRUE unless performing a restart run with `L_RESTART`. |
 | `initdata_file` | String | None | Local path to the netCDF file containing the initial conditions |
 | `L_INTERPINIT` | Logical | True | Interpolate initial conditions onto the KPP vertical grid |
@@ -171,8 +171,8 @@ Use these links to jump quickly to a particular namelist group:
 
 ## `NAME_PARAS`  <a id="NAME_PARAS"></a>
 
-| *Namelist Option* | *Type* | *Default value * | *Description* |
-| ---------------- | ------ | -------------- | ------------- |
+| Namelist Option | Type | Default value  | Description |
+| :--------------- | :----- | :------------- | :------------ |
 | `L_JERLOV` | Logical | True | Use a netCDF file containing Jerlov water types (optical properties of sea water).  If FALSE, then all gridpoints use a Jerlov water type of IB. |
 | `paras_file` | String | 3D_ocnparas.nc | Local path to the netCDF file containing the Jerlov water types at each KPP horizontal gridpoint. |
 | `max_ekman_depth` | Real | 0.0 | Maximum depth (positive down) of Ekman layer allowed for vertical Ekman pumping.  Ekman depths deeper than this depth will have zero Ekman pumping.  Suggested value 500 metres. |
@@ -180,34 +180,34 @@ Use these links to jump quickly to a particular namelist group:
 
 ## `NAME_LANDSEA`  <a id="NAME_LANDSEA"></a>
 
-| *Namelist Option* | *Type* | *Default value * | *Description* |
-| ---------------- | ------ | -------------- | ------------- |
+| Namelist Option | Type | Default value  | Description |
+| :--------------- | :----- | :------------- | :------------ |
 | `L_LANDSEA` | Logical | False | Use a netCDF file to specify the land/sea fraction and the ocean bathymetry.  If FALSE, all points are assumed to be entirely ocean; the bathymetry is assumed to be equal to the depth of the MC-KPP water column. |
 | `landsea_file` | String | Undefined | Local path to the netCDF file containing the land/sea fraction and the ocean bathymetry. |
 
 ## `NAME_CONSTANTS`  <a id="NAME_CONSTANTS"></a>
 
-| *Namelist Option* | *Type* | *Default value* | *Description* |
-| ---------------- | ------ | -------------- | ------------- |
-| `grav` | Real | 9.816 m s^-2^ | Acceleration due to gravity |
+| Namelist Option | Type | Default value | Description |
+| :--------------- | :----- | :------------- | :------------ |
+| `grav` | Real | 9.816 m s<sup>-2</sup> | Acceleration due to gravity |
 | `vonk` | Real | 0.4 | Von Karman's constant |
-| `sbc` | Real | 5.67x10^-8^ W m^-2^ K^-4^ | Stefan-Boltsmann constant |
-| `twopi` | Real | 8 [tan^-1^(1.0)] | Twice the value of Pi to machine precision |
+| `sbc` | Real | 5.67x10<sup>-8</sup> W m<sup>-2</sup> K<sup>-4</sup> | Stefan-Boltsmann constant |
+| `twopi` | Real | 8 [tan<sup>-1</sup>(1.0)] | Twice the value of Pi to machine precision |
 | `onepi` | Real | `twopi`/2.0 | The value of Pi to machine precision |
-| `TK0` | Real | 273.15K | The value of 0^o^C in Kelvin |
+| `TK0` | Real | 273.15K | The value of 0<sup>o</sup>C in Kelvin |
 | `spd` | Real | 86400.0 s | The number of seconds per day |
 | `dpy` | Real | 360.0 days | The number of days per year (not currently used) |
 | `epsw` | Real | 1.0 | Correction factor for the departure of water from a black body |
 | `albocn` | Real | 0.06 | Albedo of sea water |
-| `EL` | Real | 2.5x10^6^ J kg^-1^ | Latent heat of evaporation for water |
-| `SL` | Real | 2.5122x10^6^ J kg^-1^ | Latent heat of evaporation for ice |
-| `FL` | Real | 3.34x10^5^ J kg^-1^ | Latent heat of fusion for ice |
-| `FLSN` | Real | 3.34x10^5^ J kg^-1^ | Latent heat of fusion for snow |
+| `EL` | Real | 2.5x10<sup>6</sup> J kg<sup>-1</sup> | Latent heat of evaporation for water |
+| `SL` | Real | 2.5122x10<sup>6</sup> J kg<sup>-1</sup> | Latent heat of evaporation for ice |
+| `FL` | Real | 3.34x10<sup>5</sup> J kg<sup>-1</sup> | Latent heat of fusion for ice |
+| `FLSN` | Real | 3.34x10<sup>5</sup> J kg<sup>-1</sup> | Latent heat of fusion for snow |
 
 ## `NAME_PROCSWIT`  <a id="NAME_PROCSWIT"></a>
 
-| *Namelist Option* | *Type* | *Default value* | *Description* |
-| ---------------- | ------ | -------------- | ------------- |
+| Namelist Option | Type | Default value | Description |
+| :--------------- | :----- | :------------- | :------------ |
 | `LKPP` | Logical | True | Enables KPP boundary-layer mixing scheme |
 | `LRI` | Logical | True | Enables Richardson-number mixing scheme below the diagnosed mixing depth |
 | `LDD` | Logical | False | Enables double-diffusion calculations (greatly increases run time) |
