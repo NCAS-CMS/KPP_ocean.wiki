@@ -1,0 +1,57 @@
+# List of MC-KPP output diagnostics
+
+MC-KPP output diagnostics are grouped into two categories: those that vary with depth (called VAROUTS in the code and various namelist options) and those that do not (called SINGOUTS).  All diagnostics can be output as (a) instantaneous values, (b) time means and/or (c) maxima and minima over a specified window.  The output frequencies can vary by diagnostic.  For more information, see the `NAME_OUTPUT` group in [[NamelistOptions]].
+
+These tables list the diagnostics available.  Note that in the MC-KPP namelist, the options for output diagnostics must be specified *in the same order as they are listed here.*  Keep this page available as a reference while you define your experiments.
+
+You can find a similar list of diagnostics in the source code in the file `output.com`.
+
+## Depth-varying diagnostics (VAROUTS)
+
+| *Number* | *Diagnostic* | *Units* | *Description* |
+| -------- | ------------ | ------- | ------------- |
+| 1 | U | m s<sup>-1</sup> | Zonal current |
+| 2 | V | m s<sup>-1</sup> | Meridional current |
+| 3 | T | <sup>o</sup>C | Temperature |
+| 4 | S | o/oo | Salinity |
+| 5 | B | m s<sup>-2</sup> | Buoyancy |
+| 6 | wu | m<sup>2</sup> s<sup>-2</sup> | Turbulent zonal velocity flux |
+| 7 | wv | m<sup>2</sup> s<sup>-2</sup> | Turbulent meridional velocity flux |
+| 8 | wT | <sup>o</sup>C m s<sup>-1</sup> | Turbulent temperature flux |
+| 9 | wS | o/oo s<sup>-1</sup> | Turbulent salinity flux |
+| 10 | wB | m<sup>2</sup> s<sup>-3</sup> | Turbulent buoyancy flux |
+| 11 | wT,,nt,, | <sup>o</sup>C m s<sup>-1</sup> | Non-turbulent temperature flux |
+| 12 | difm | m<sup>2</sup> s<sup>-1</sup> | Diffusion coefficient for momentum |
+| 13 | dift | m<sup>2</sup> s<sup>-1</sup> | Diffusion coefficient for temperature |
+| 14 | difs | m<sup>2</sup> s<sup>-1</sup> | Diffusion coefficient for salinity |
+| 15 | rho | kg m<sup>-3</sup> | Density |
+| 16 | cp | J kg<sup>-1</sup> <sup>o</sup>C<sup>-1</sup> | Specific heat capacity |
+| 17 | scorr | o/oo s<sup>-1</sup> | Salinity correction (in flux-correction form) |
+| 18 | Rig | None | Local Richardson number (debugging diagnostic) |
+| 19 | dbloc | None | Delta buoyancy used in calculation of Rig (debugging diagnostic) |
+| 20 | shsq | None | Shear-squared terms used in calculation of Rig (debugging diagnostic) |
+| 21 | tinc_fcorr | K timestep<sup>-1</sup> | Temperature increment from imposed corrections (if using `L_FCORR_WITHZ`) |
+| 22 | ocnTcorr | K s<sup>-1</sup> | Temperature correction (in flux-correction form) |
+| 23 | sinc_fcorr | o/oo timestep<sup>-1</sup> | Salinity increment from imposed corrections (if using `L_SFCORR_WITHZ`) |
+| 24 | tinc_ekadv | K timestep<sup>-1</sup> | Temperature increment from vertical Ekman advection (if using `L_EKMAN_PUMP`) |
+| 25 | sinc_ekadv | o/oo timestep<sup>-1</sup> | Salinity increment from vertical Ekman advection (if using `L_EKMAN_PUMP`) |
+
+## Single-level diagnostics (SINGOUTS)
+
+| *Number* | *Diagnostic* | *Units* | *Description* |
+| -------- | ------------ | ------- | ------------- |
+| 1 | hmix | m | Diagnosed mixed-layer depth |
+| 2 | fcorr | W m<sup>-2</sup> | Single-level mixed-layer temperature correction (from `L_FCORR`) |
+| 3 | taux_in | N m<sup>-2</sup> | Zonal wind stress input from file or coupler (debugging diagnostic) |
+| 4 | tauy_in | N m<sup>-2</sup> | Meridional wind stress input from file or coupler (debugging diagnostic) |
+| 5 | solar_in | W m<sup>-2</sup> | Shortwave radiation input from file or coupler (debugging diagnostic) |
+| 6 | nsolar_in | W m<sup>-2</sup> | Non-shortwave radiation (longwave + latent + sensible) input from file or coupler (debugging diagnostic) |
+| 7 | PminusE_in | mm s<sup>-1</sup> | Net freshwater (precipitation - evaporation) input from file or coupler (debugging diagnostic) |
+| 8 | cplwght | unitless | The coupling weight used in the simulation (debugging diagnostic) |
+| 9 | freeze_flag | unitless | The fraction of points at which the temperature was reset to -1.8C (if using `L_NO_FREEZE`) |
+| 10 | isotherm_flag | unitless | Flag for the isothermal-detection routine (1 = triggered; if using `L_NO_ISOTHERM`) |
+| 11 | dampu_flag | unitless | Number of vertical points at which non-linear zonal current damping was triggered (if using `L_DAMP_CURR`) |
+| 12 | dampv_flag | unitless | Number of vertical points at which non-linear meridional current damping was triggered (if using `L_DAMP_CURR`) |
+| 13 | fcorr_nsol | W m<sup>-2</sup> | Restoring term for non-solar heat flux, based on difference between model SST and target SST climatology (if using `L_FCORR_NSOL`) |
+| 14 | hekman | m | Diagnosed depth of Ekman layer |
+| 15 | runoff_incr | kg m<sup>-2</sup> s<sup>-1</sup> | Increment to surface freshwater flux from river runoff (if using `L_DIST_RUNOFF`) |
