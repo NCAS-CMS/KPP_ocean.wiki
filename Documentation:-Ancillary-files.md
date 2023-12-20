@@ -206,6 +206,7 @@ Use these links to quickly jump to a particular ancillary file:
 | `longitude` | Longitude | Yes | Yes | >= `NX` in `parameter.inc` | `longitude` | <sup>o</sup> | Positive east |
 | `latitude` | Latitude | Yes | Yes | >= `NY` in `parameter.inc` | `latitude` | <sup>o</sup> | Positive east |
 | `jerlov` | Jerlov water type | No | Yes | N/A | `longitude`,`latitude` | None | Range: 1 to 5 (see below) |
+
 *Notes:* If not specified, a water type of IB is assumed everywhere.  The possible values of `jerlov` are:
 
 | Value | Water type from Jerlov (1976) |
