@@ -2,13 +2,11 @@
 
 Several coupling domains, with accompanying MC-KPP executables and coupling-weight files, already exist on ARCHER and are ready for you to use. A coupling domain has to be defined separately at each UM horizontal resolution; not all domains listed below are available at all resolutions, so please read carefully.
 
-Some coupling domains have an associated MC-KPP setup script, which you will need to modify and run according to the [wiki:MetUM-GOML/Documentation MetUM-GOML documentation].  For domains without a script, you will need to modify an existing script to use the correct KPP executable and coupling-weight file.  Note that the setup scripts are appropriate for free simulations, in which pre-computed temperature and salinity corrections are applied.  If you need to compute your own corrections (e.g., because you have made changes to the atmospheric model, or are using a different MetUM-GOML version) then you should use the versions of these scripts that replace the "ocnSclim_ocnTclim" with "ocnS15day_ocnT15day".  Not all scripts have corresponding relaxation versions.  You must still specify the appropriate NamelistOptions for computing temperature and salinity corrections.
+Some coupling domains have an associated MC-KPP setup script, which you will need to modify and run according to the [[MetUM-GOML documentation|MetUM-GOML:-Documentation]].  For domains without a script, you will need to modify an existing script to use the correct KPP executable and coupling-weight file.  Note that the setup scripts are appropriate for free simulations, in which pre-computed temperature and salinity corrections are applied.  If you need to compute your own corrections (e.g., because you have made changes to the atmospheric model, or are using a different MetUM-GOML version) then you should use the versions of these scripts that replace the "ocnSclim_ocnTclim" with "ocnS15day_ocnT15day".  Not all scripts have corresponding relaxation versions.  You must still specify the appropriate NamelistOptions for computing temperature and salinity corrections.
 
-Note: All setup scripts are in `/work/n02/n02/pappas/hadgem3-kpp/setup_scripts`
+Note: All setup scripts are in `/work/y07/shared/umshared/hadgem3-kpp/setup_scripts`
 
-Note: All coupling-weight files are in `/work/n02/n02/pappas/kpp/ancillaries/cplwght`
-
-Note: All executables are in `/work/n02/n02/pappas/hadgem3-kpp/kpp_executables`
+Note: All coupling-weight files are in `/work/y07/shared/umshared/kpp/ancillaries/cplwght`
 
 
 | *Name* | *Domain* | *Vn*| *Resolution* | *Setup script* | *Executable* | *Coupling weight* | *Comments* |
