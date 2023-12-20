@@ -1,4 +1,4 @@
-# MC-KPP Namelist Options
+# MC-KPP namelist options
 
 This page describes the available MC-KPP namelist options.  The namelist is called `3D_ocn.nml`.  Namelist options are organised into groups.  The following tables show, for each group, the available options, possible settings and a brief explanation of each.
 
