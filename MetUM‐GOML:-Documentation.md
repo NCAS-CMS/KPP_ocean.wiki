@@ -3,10 +3,10 @@
 These pages describe how to setup and run a MetUM-GOML coupled simulation.  These pages are under construction; the instructions are subject to change.  Please refer back to these pages regularly, as the MetUM-GOML model is under construction and may change without notice.  Only basic instructions are included here.  If you want to do something more complex, you should contact XXX.
 
 Other useful pages:
- * NamelistOptions - A complete list of MC-KPP namelist options with accompanying descriptions
- * DiagnosticList - A complete list of MC-KPP output diagnostics, including the order in which you must specify the diagnostics in the namelist!
- * [wiki:MetUM-GOML/CouplingDomains CouplingDomains] - A list of supported MetUM-GOML coupling domains on ARCHER, with relevant scripts, executables and ancillary files for each.  You are free to define your own coupling domain, of course (instructions are coming soon)!
- * AncillaryFiles - A complete list of the ancillary files that provide initial and boundary conditions to MC-KPP (e.g., coupling weights, temperature and salinity corrections, reference SSTs and sea ice).
+ * [[Namelist options|Documentation:-Namelist-options]] - A complete list of MC-KPP namelist options with accompanying descriptions
+ * [[Documentation:-Diagnostic-list]] - A complete list of MC-KPP output diagnostics, including the order in which you must specify the diagnostics in the namelist!
+ * [[MetUM-GOML Coupling domains|MetUM-GOML:-Coupling-domains]] - A list of supported MetUM-GOML coupling domains on ARCHER, with relevant scripts, executables and ancillary files for each.  You are free to define your own coupling domain, of course (instructions are coming soon)!
+ * [[Ancillary files|Documentation:-Ancillary-files]] - A complete list of the ancillary files that provide initial and boundary conditions to MC-KPP (e.g., coupling weights, temperature and salinity corrections, reference SSTs and sea ice).
  * CompileFromSvn - Instructions on how to compile and build the MC-KPP model from source.  You must build from source if you need to change the number of horizontal or vertical points in the model, for example because you are defining a coupling domain that is different from the list of supported [wiki:MetUM-GOML/CouplingDomains coupling domains].
 
 To Do:
