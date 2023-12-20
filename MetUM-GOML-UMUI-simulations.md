@@ -1,4 +1,4 @@
-# List of MetUM-GOML simulations
+# List of MetUM-GOML UMUI simulations
 
 This page lists [wiki:MetUM-GOML MetUM-GOML] simulations performed so far.  Some simulations have data available that you are welcome to analyse, although please contact XXX first to avoid duplication of effort.
 
