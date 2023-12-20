@@ -1,15 +1,15 @@
 # List of MC-KPP output diagnostics
 
-MC-KPP output diagnostics are grouped into two categories: those that vary with depth (called VAROUTS in the code and various namelist options) and those that do not (called SINGOUTS).  All diagnostics can be output as (a) instantaneous values, (b) time means and/or (c) maxima and minima over a specified window.  The output frequencies can vary by diagnostic.  For more information, see the `NAME_OUTPUT` group in [[NamelistOptions]].
+MC-KPP output diagnostics are grouped into two categories: those that vary with depth (called `VAROUTS` in the code and various namelist options) and those that do not (called `SINGOUTS`).  All diagnostics can be output as (a) instantaneous values, (b) time means and/or (c) maxima and minima over a specified window.  The output frequencies can vary by diagnostic.  For more information, see the `NAME_OUTPUT` group in [[Documentation:-Namelist-options]].
 
 These tables list the diagnostics available.  Note that in the MC-KPP namelist, the options for output diagnostics must be specified *in the same order as they are listed here.*  Keep this page available as a reference while you define your experiments.
 
 You can find a similar list of diagnostics in the source code in the file `output.com`.
 
-## Depth-varying diagnostics (VAROUTS)
+## Depth-varying diagnostics (`VAROUTS`)
 
-| *Number* | *Diagnostic* | *Units* | *Description* |
-| -------- | ------------ | ------- | ------------- |
+| Number | Diagnostic | Units | Description |
+| :----- | :--------- | :---- | :---------- |
 | 1 | U | m s<sup>-1</sup> | Zonal current |
 | 2 | V | m s<sup>-1</sup> | Meridional current |
 | 3 | T | <sup>o</sup>C | Temperature |
@@ -20,7 +20,7 @@ You can find a similar list of diagnostics in the source code in the file `outpu
 | 8 | wT | <sup>o</sup>C m s<sup>-1</sup> | Turbulent temperature flux |
 | 9 | wS | o/oo s<sup>-1</sup> | Turbulent salinity flux |
 | 10 | wB | m<sup>2</sup> s<sup>-3</sup> | Turbulent buoyancy flux |
-| 11 | wT,,nt,, | <sup>o</sup>C m s<sup>-1</sup> | Non-turbulent temperature flux |
+| 11 | wT<sub>nt</sub> | <sup>o</sup>C m s<sup>-1</sup> | Non-turbulent temperature flux |
 | 12 | difm | m<sup>2</sup> s<sup>-1</sup> | Diffusion coefficient for momentum |
 | 13 | dift | m<sup>2</sup> s<sup>-1</sup> | Diffusion coefficient for temperature |
 | 14 | difs | m<sup>2</sup> s<sup>-1</sup> | Diffusion coefficient for salinity |
@@ -36,10 +36,10 @@ You can find a similar list of diagnostics in the source code in the file `outpu
 | 24 | tinc_ekadv | K timestep<sup>-1</sup> | Temperature increment from vertical Ekman advection (if using `L_EKMAN_PUMP`) |
 | 25 | sinc_ekadv | o/oo timestep<sup>-1</sup> | Salinity increment from vertical Ekman advection (if using `L_EKMAN_PUMP`) |
 
-## Single-level diagnostics (SINGOUTS)
+## Single-level diagnostics (`SINGOUTS`)
 
-| *Number* | *Diagnostic* | *Units* | *Description* |
-| -------- | ------------ | ------- | ------------- |
+| Number | Diagnostic | Units | Description |
+| :----- | :--------- | :---- | :---------- |
 | 1 | hmix | m | Diagnosed mixed-layer depth |
 | 2 | fcorr | W m<sup>-2</sup> | Single-level mixed-layer temperature correction (from `L_FCORR`) |
 | 3 | taux_in | N m<sup>-2</sup> | Zonal wind stress input from file or coupler (debugging diagnostic) |
