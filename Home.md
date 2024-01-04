@@ -1,5 +1,7 @@
 # Welcome to the KPP ocean model repository 
 
+*Note: This wiki contains as much of the KPP documentation as we could find. The main sources are https://github.com/nick-klingaman/mckpp/wiki and the old PUMA trac wiki. Some of it is out of date. We no longer support MetUM-GOML with the UMUI*
+
 ## Overview
 
 This is the code repository for the three-dimensional implementation of the K Profile Parameterization boundary-layer ocean model (3D KPP), developed at the National Centre for Atmospheric Science at the University of Reading.
@@ -10,8 +12,11 @@ Dr. Nicholas Klingaman led the development of KPP at Reading for many years.  Th
 
 ## Documentation
 
-*Note: These wiki docs combine information from https://github.com/nick-klingaman/mckpp/wiki and the old PUMA trac wiki. Some of it is out of date. We no longer support MetUM-GOML with the UMUI*
-* [[Extracting from github|Extracting-from-github]] in a Rose suite.
+Instructions for running on ARCHER2: 
+* [[Running a forced simulation|Forced-KPP-simulations]] 
+* [[Extracting from github in a Rose suite|Extracting-from-github]]
+
+See also: 
 * [[MC-KPP documentation|MC‐KPP-documentation]] for the ancillary files, namelist options, and diagnostic output. 
 * [[Rose suites|MetUM-GOML-rose-suites]] for running "standard" MetUM-GOML simulations at supported atmospheric resolutions.
 * [[Standard workflows|Standard-workflows]] for running MetUM-GOML experiments 
