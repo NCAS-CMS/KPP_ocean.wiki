@@ -6,5 +6,5 @@ The app puts the code in a local path that the `fcm_make` app can then use as a 
 This is an interim solution that doesn't require changing the UM code extract and build. 
 Eventually FCM will be replaced by FAB which supports git. 
 
-See XX: for the changes required to add this to your suite. 
+For the changes required to add this to your suite, see: https://code.metoffice.gov.uk/trac/roses-u/changeset/275485/c/b/4/3/1/trunk
 
